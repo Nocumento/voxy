@@ -82,6 +82,13 @@ public abstract class VoxyConfigScreenPages {
                         .setBinding((s, v) -> s.ingestEnabled = v, s -> s.ingestEnabled)
                         .setImpact(OptionImpact.MEDIUM)
                         .build()
+                ).add(OptionImpl.createBuilder(boolean.class, storage)
+                        .setName(Text.translatable("voxy.config.general.serverLod"))
+                        .setTooltip(Text.translatable("voxy.config.general.serverLod.tooltip"))
+                        .setControl(TickBoxControl::new)
+                        .setBinding((s, v) -> s.serverLodEnabled = v, s -> s.serverLodEnabled)
+                        .setImpact(OptionImpact.LOW)
+                        .build()
                 ).build()
         );
 

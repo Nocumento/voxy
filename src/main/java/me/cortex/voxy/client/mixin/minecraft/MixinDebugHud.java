@@ -1,6 +1,7 @@
 package me.cortex.voxy.client.mixin.minecraft;
 
 import me.cortex.voxy.client.core.IGetVoxyRenderSystem;
+import me.cortex.voxy.client.dh.DhClient;
 import me.cortex.voxy.commonImpl.VoxyCommon;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.hud.DebugHud;
@@ -16,6 +17,12 @@ public class MixinDebugHud {
     @Inject(method = "getRightText", at = @At("RETURN"))
     private void injectDebug(CallbackInfoReturnable<List<String>> cir) {
         var ret = cir.getReturnValue();
+        var dhLines = new java.util.ArrayList<String>();
+        DhClient.addDebug(dhLines);
+        if (!dhLines.isEmpty()) {
+            ret.add("");
+            ret.addAll(dhLines);
+        }
         var instance = VoxyCommon.getInstance();
         if (instance != null) {
             ret.add("");

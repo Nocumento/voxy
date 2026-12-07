@@ -136,6 +136,14 @@ dependencies {
     modCompileOnly("maven.modrinth:vivecraft:1.21.1-1.1.14-b2-fabric")
 
     modCompileOnly("maven.modrinth:flashback:rNCr1Rbs")
+
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
 }
 
 
